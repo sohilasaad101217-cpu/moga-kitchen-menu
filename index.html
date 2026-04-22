@@ -1,0 +1,715 @@
+<!DOCTYPE html><html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مطبخ موجه | منيو إلكتروني</title>
+  <style>
+    :root {
+      --brown: #6b2f0b;
+      --brown-dark: #4a1f05;
+      --cream: #fbf7f2;
+      --text: #1f1f1f;
+      --muted: #6b6b6b;
+      --white: #ffffff;
+      --shadow: 0 12px 30px rgba(0,0,0,0.08);
+      --radius: 20px;
+    }* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Tahoma, Arial, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: linear-gradient(180deg, #fffdfb 0%, #f8f0e6 100%);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+a { text-decoration: none; color: inherit; }
+
+.container {
+  width: min(1100px, calc(100% - 24px));
+  margin: auto;
+}
+
+.hero { padding: 26px 0 20px; }
+
+.hero-card {
+  background: var(--white);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  border: 1px solid rgba(107, 47, 11, 0.08);
+}
+
+.hero-top {
+  background: linear-gradient(135deg, var(--brown) 0%, #8e4a1b 100%);
+  color: var(--white);
+  padding: 26px 18px;
+  text-align: center;
+}
+
+.badge {
+  display: inline-block;
+  background: rgba(255,255,255,0.14);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 999px;
+  padding: 8px 14px;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.hero h1 {
+  font-size: clamp(30px, 5vw, 46px);
+  margin-bottom: 8px;
+}
+
+.hero p { font-size: 15px; opacity: 0.95; }
+
+.hero-body {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 18px;
+  padding: 18px;
+}
+
+.hero-image,
+.hero-info {
+  background: var(--cream);
+  border-radius: 22px;
+  padding: 16px;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 18px;
+  min-height: 280px;
+  display: block;
+}
+
+.hero-info h2 {
+  color: var(--brown);
+  margin-bottom: 10px;
+  font-size: 24px;
+}
+
+.hero-info ul {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.hero-info li {
+  background: var(--white);
+  border-radius: 14px;
+  padding: 12px 14px;
+  border: 1px solid rgba(107, 47, 11, 0.08);
+}
+
+.cta-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.btn {
+  border: none;
+  border-radius: 14px;
+  padding: 13px 18px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 700;
+  transition: 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-primary {
+  background: var(--brown);
+  color: var(--white);
+}
+
+.btn-primary:hover { background: var(--brown-dark); }
+
+.btn-secondary {
+  background: var(--white);
+  color: var(--brown);
+  border: 1px solid rgba(107, 47, 11, 0.15);
+}
+
+.section { padding: 26px 0; }
+
+.section-title {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.section-title h2 {
+  font-size: clamp(24px, 4vw, 32px);
+  color: var(--brown);
+}
+
+.section-title p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.tabs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.tab-btn {
+  background: #fff;
+  color: var(--brown);
+  border: 1px solid rgba(107, 47, 11, 0.14);
+  padding: 11px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.tab-btn.active {
+  background: var(--brown);
+  color: var(--white);
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.menu-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  border: 1px solid rgba(107, 47, 11, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-image {
+  background: #f3e7d8;
+  height: 180px;
+}
+
+.menu-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.menu-content {
+  padding: 16px;
+  display: grid;
+  gap: 8px;
+}
+
+.menu-title {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.price {
+  color: var(--brown);
+  white-space: nowrap;
+  font-weight: 800;
+}
+
+.menu-desc {
+  color: var(--muted);
+  font-size: 14px;
+  min-height: 44px;
+}
+
+.qty-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.qty-box {
+  display: inline-flex;
+  align-items: center;
+  background: #f9f5ef;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(107, 47, 11, 0.08);
+}
+
+.qty-box button {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  font-size: 20px;
+  cursor: pointer;
+  color: var(--brown);
+}
+
+.qty-box span {
+  min-width: 38px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.cart-wrap {
+  position: sticky;
+  bottom: 14px;
+  z-index: 30;
+  padding-bottom: 10px;
+}
+
+.cart-box {
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(107, 47, 11, 0.12);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  padding: 16px;
+}
+
+.cart-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.cart-head h3 {
+  color: var(--brown);
+  font-size: 22px;
+}
+
+.cart-items {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 14px;
+  max-height: 280px;
+  overflow: auto;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: #faf8f4;
+  border-radius: 14px;
+  border: 1px solid rgba(107, 47, 11, 0.08);
+}
+
+.cart-item small {
+  display: block;
+  color: var(--muted);
+}
+
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 12px 0 16px;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.form-grid textarea {
+  grid-column: 1 / -1;
+  resize: vertical;
+  min-height: 88px;
+}
+
+input,
+textarea {
+  width: 100%;
+  border: 1px solid rgba(107, 47, 11, 0.14);
+  border-radius: 14px;
+  padding: 14px;
+  font-size: 15px;
+  background: #fff;
+  outline: none;
+}
+
+input:focus,
+textarea:focus { border-color: var(--brown); }
+
+.notes {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.note-card {
+  background: var(--white);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  padding: 18px;
+  border: 1px solid rgba(107, 47, 11, 0.08);
+}
+
+.note-card h3 {
+  color: var(--brown);
+  margin-bottom: 8px;
+}
+
+.footer {
+  padding: 24px 0 40px;
+  text-align: center;
+  color: var(--muted);
+}
+
+@media (max-width: 900px) {
+  .hero-body,
+  .menu-grid,
+  .notes,
+  .form-grid { grid-template-columns: 1fr; }
+
+  .hero-image img { min-height: 220px; }
+}
+
+@media (max-width: 640px) {
+  .container { width: min(100% - 16px, 1000px); }
+  .hero-top { padding: 22px 14px; }
+  .hero-body { padding: 12px; gap: 12px; }
+  .menu-title { font-size: 18px; }
+  .cart-total { font-size: 18px; }
+}
+
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="hero-card">
+        <div class="hero-top">
+          <div class="badge">منيو إلكتروني جاهز للطلب</div>
+          <h1>مطبخ موجه</h1>
+          <p>أكلات منزلية ومحاشي ومشويات وصواني ومجمدات مع إمكانية إرسال الطلب مباشرة على واتساب</p>
+        </div><div class="hero-body">
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1200&auto=format&fit=crop" alt="صورة رئيسية للمنيو" />
+      </div>
+
+      <div class="hero-info">
+        <h2>أهلاً بيكم في مطبخ موجه</h2>
+        <p>يمكنك تعديل الصور والأسعار والأصناف ورقم الهاتف بسهولة من داخل الكود.</p>
+        <ul>
+          <li>تفريز أكلات الشهر للتخزين</li>
+          <li>متاح عمل إطعام صدقة أو هدية أو عقيقة</li>
+          <li>الطلب يتم برسالة واتساب جاهزة</li>
+        </ul>
+        <div class="cta-row">
+          <a href="#menu" class="btn btn-primary">تصفح المنيو</a>
+          <a href="https://wa.me/201111527967" target="_blank" class="btn btn-secondary">واتساب: 01111527967</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+  </header>  <main>
+    <section class="section" id="menu">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h2>الأصناف</h2>
+            <p>اختاري القسم ثم أضيفي الأصناف إلى السلة</p>
+          </div>
+        </div><div class="tabs" id="tabs"></div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="notes">
+      <div class="note-card">
+        <h3>خدمة تفريز أكلات الشهر</h3>
+        <p>خدمة مناسبة للتخزين المسبق وتجهيز الطلبات المنزلية بشكل منظم.</p>
+      </div>
+      <div class="note-card">
+        <h3>طلبات الصدقة والهدية والعقيقة</h3>
+        <p>متاح تجهيز الطلبات الخاصة بالمناسبات مع كتابة ملاحظة في الرسالة قبل الإرسال.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section cart-wrap">
+  <div class="container">
+    <div class="cart-box">
+      <div class="cart-head">
+        <h3>سلة الطلب</h3>
+        <button class="btn btn-secondary" id="clearCartBtn">مسح السلة</button>
+      </div>
+
+      <div class="cart-items" id="cartItems">
+        <div class="cart-item">
+          <div>
+            <strong>لا توجد أصناف في السلة</strong>
+            <small>ابدئي بإضافة أي صنف من المنيو</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="cart-total">
+        <span>الإجمالي</span>
+        <span id="cartTotal">0 ج</span>
+      </div>
+
+      <div class="form-grid">
+        <input type="text" id="customerName" placeholder="الاسم" />
+        <input type="text" id="customerPhone" placeholder="رقم الهاتف" />
+        <input type="text" id="customerAddress" placeholder="العنوان" />
+        <input type="text" id="deliveryTime" placeholder="ميعاد مناسب للتواصل أو التسليم" />
+        <textarea id="customerNote" placeholder="ملاحظات إضافية: مثال - الطلب صدقة / عقيقة / بدون شطة"></textarea>
+      </div>
+
+      <div class="cta-row">
+        <button class="btn btn-primary" id="whatsappBtn">إرسال الطلب على واتساب</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+  </main>  <footer class="footer">
+    <div class="container">
+      <p>مطبخ موجه © منيو إلكتروني قابل للتعديل</p>
+    </div>
+  </footer>  <script>
+    const whatsappNumber = '201111527967';
+
+    const menuData = {
+      'المحاشي': [
+        { id: 1, name: 'كيلو ممبار', price: 300, desc: 'ممبار جاهز بطعم بيتي مميز', image: 'https://images.unsplash.com/photo-1547592180-85f173990554?q=80&w=1200&auto=format&fit=crop' },
+        { id: 2, name: 'كيلو محشي كرنب', price: 125, desc: 'محشي كرنب بتتبيلة منزلية', image: 'https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?q=80&w=1200&auto=format&fit=crop' },
+        { id: 3, name: 'كيلو محشي ورق عنب', price: 150, desc: 'ورق عنب بطعم متوازن وحشوة مميزة', image: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?q=80&w=1200&auto=format&fit=crop' },
+        { id: 4, name: 'كيلو محشي مشكل بتنجان وكوسة وفلفل', price: 130, desc: 'تشكيلة محشي متنوعة', image: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1200&auto=format&fit=crop' }
+      ],
+      'المشويات': [
+        { id: 5, name: 'فرخة فرن محشية', price: 400, desc: 'فرخة كاملة محشية بتتبيلة خاصة', image: 'https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?q=80&w=1200&auto=format&fit=crop' },
+        { id: 6, name: 'فرخة مشوية ع الفحم', price: 350, desc: 'شوي على الفحم بطعم غني', image: 'https://images.unsplash.com/photo-1527477396000-e27163b481c2?q=80&w=1200&auto=format&fit=crop' },
+        { id: 7, name: 'كيلو كفتة لحمة مشوية', price: 425, desc: 'كفتة مشوية متبلة على الطريقة البيتية', image: 'https://images.unsplash.com/photo-1559847844-5315695dadae?q=80&w=1200&auto=format&fit=crop' },
+        { id: 8, name: 'كيلو لحمة مشوية', price: 600, desc: 'قطع لحمة مشوية بتسوية ممتازة', image: 'https://images.unsplash.com/photo-1558030006-450675393462?q=80&w=1200&auto=format&fit=crop' },
+        { id: 9, name: 'كيلو شيش', price: 350, desc: 'شيش متبل وجاهز للتقديم', image: 'https://images.unsplash.com/photo-1529692236671-f1de4a7b1dd8?q=80&w=1200&auto=format&fit=crop' },
+        { id: 10, name: 'سمين عائلي', price: 400, desc: 'وجبة عائلية مشبعة', image: 'https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?q=80&w=1200&auto=format&fit=crop' }
+      ],
+      'الصواني': [
+        { id: 11, name: 'صينية بطاطس بالفراخ مع أرز', price: 500, desc: 'صينية عائلية تكفي أسرة', image: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?q=80&w=1200&auto=format&fit=crop' },
+        { id: 12, name: 'صينية جلاش باللحمة المفرومة', price: 300, desc: 'جلاش بحشوة لحمة مفرومة', image: 'https://images.unsplash.com/photo-1511690743698-d9d85f2fbf38?q=80&w=1200&auto=format&fit=crop' },
+        { id: 13, name: 'صينية مكرونة بالبشاميل عائلي', price: 400, desc: 'مكرونة بالبشاميل بحجم عائلي', image: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?q=80&w=1200&auto=format&fit=crop' },
+        { id: 14, name: 'سرفيز عائلي أرز بسمتي', price: 180, desc: 'أرز بسمتي مناسب مع الطلبات الكبيرة', image: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?q=80&w=1200&auto=format&fit=crop' }
+      ],
+      'المجمدات': [
+        { id: 15, name: 'برجر لحم بلدي', price: 420, desc: 'برجر بلدي مجمد جاهز للتحضير', image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=1200&auto=format&fit=crop' },
+        { id: 16, name: 'سجق بلدي', price: 400, desc: 'سجق بلدي مجمد', image: 'https://images.unsplash.com/photo-1603048297172-c92544798d5a?q=80&w=1200&auto=format&fit=crop' },
+        { id: 17, name: 'كفتة حاتي', price: 400, desc: 'كفتة حاتي جاهزة', image: 'https://images.unsplash.com/photo-1559847844-5315695dadae?q=80&w=1200&auto=format&fit=crop' },
+        { id: 18, name: 'كفتة أرز', price: 320, desc: 'كفتة أرز مجمدة للتحضير', image: 'https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1200&auto=format&fit=crop' }
+      ]
+    };
+
+    const tabs = document.getElementById('tabs');
+    const menuGrid = document.getElementById('menuGrid');
+    const cartItems = document.getElementById('cartItems');
+    const cartTotal = document.getElementById('cartTotal');
+    const whatsappBtn = document.getElementById('whatsappBtn');
+    const clearCartBtn = document.getElementById('clearCartBtn');
+
+    let activeCategory = Object.keys(menuData)[0];
+    const cart = {};
+
+    function currency(value) {
+      return `${value} ج`;
+    }
+
+    function renderTabs() {
+      tabs.innerHTML = '';
+      Object.keys(menuData).forEach(category => {
+        const btn = document.createElement('button');
+        btn.className = `tab-btn ${category === activeCategory ? 'active' : ''}`;
+        btn.textContent = category;
+        btn.addEventListener('click', () => {
+          activeCategory = category;
+          renderTabs();
+          renderMenu();
+        });
+        tabs.appendChild(btn);
+      });
+    }
+
+    function changeQty(item, amount) {
+      if (!cart[item.id]) {
+        cart[item.id] = { ...item, qty: 0 };
+      }
+      cart[item.id].qty += amount;
+      if (cart[item.id].qty <= 0) {
+        delete cart[item.id];
+      }
+      renderMenu();
+      renderCart();
+    }
+
+    function getItemQty(id) {
+      return cart[id]?.qty || 0;
+    }
+
+    function renderMenu() {
+      menuGrid.innerHTML = '';
+      menuData[activeCategory].forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'menu-card';
+        card.innerHTML = `
+          <div class="menu-image">
+            <img src="${item.image}" alt="${item.name}">
+          </div>
+          <div class="menu-content">
+            <div class="menu-title">
+              <span>${item.name}</span>
+              <span class="price">${currency(item.price)}</span>
+            </div>
+            <div class="menu-desc">${item.desc}</div>
+            <div class="qty-row">
+              <div class="qty-box">
+                <button aria-label="زيادة" data-action="plus">+</button>
+                <span>${getItemQty(item.id)}</span>
+                <button aria-label="تقليل" data-action="minus">−</button>
+              </div>
+              <button class="btn btn-primary add-btn">إضافة للسلة</button>
+            </div>
+          </div>
+        `;
+
+        card.querySelector('.add-btn').addEventListener('click', () => changeQty(item, 1));
+        card.querySelector('[data-action="plus"]').addEventListener('click', () => changeQty(item, 1));
+        card.querySelector('[data-action="minus"]').addEventListener('click', () => changeQty(item, -1));
+        menuGrid.appendChild(card);
+      });
+    }
+
+    function renderCart() {
+      const items = Object.values(cart);
+
+      if (!items.length) {
+        cartItems.innerHTML = `
+          <div class="cart-item">
+            <div>
+              <strong>لا توجد أصناف في السلة</strong>
+              <small>ابدئي بإضافة أي صنف من المنيو</small>
+            </div>
+          </div>
+        `;
+        cartTotal.textContent = currency(0);
+        return;
+      }
+
+      let total = 0;
+      cartItems.innerHTML = '';
+
+      items.forEach(item => {
+        const lineTotal = item.price * item.qty;
+        total += lineTotal;
+        const row = document.createElement('div');
+        row.className = 'cart-item';
+        row.innerHTML = `
+          <div>
+            <strong>${item.name}</strong>
+            <small>${item.qty} × ${currency(item.price)}</small>
+          </div>
+          <div>
+            <strong>${currency(lineTotal)}</strong>
+          </div>
+        `;
+        cartItems.appendChild(row);
+      });
+
+      cartTotal.textContent = currency(total);
+    }
+
+    function buildWhatsappMessage() {
+      const items = Object.values(cart);
+      if (!items.length) {
+        alert('أضيفي صنف واحد على الأقل قبل إرسال الطلب.');
+        return null;
+      }
+
+      const name = document.getElementById('customerName').value.trim();
+      const phone = document.getElementById('customerPhone').value.trim();
+      const address = document.getElementById('customerAddress').value.trim();
+      const time = document.getElementById('deliveryTime').value.trim();
+      const note = document.getElementById('customerNote').value.trim();
+
+      let total = 0;
+      const orderLines = items.map(item => {
+        const lineTotal = item.price * item.qty;
+        total += lineTotal;
+        return `- ${item.name} × ${item.qty} = ${lineTotal} ج`;
+      }).join('\n');
+
+      return [
+        'السلام عليكم',
+        'أرغب في تأكيد الطلب التالي من مطبخ موجه:',
+        '',
+        `الاسم: ${name || '-'} `,
+        `رقم الهاتف: ${phone || '-'} `,
+        `العنوان: ${address || '-'} `,
+        `ميعاد مناسب: ${time || '-'} `,
+        '',
+        'الطلبات:',
+        orderLines,
+        '',
+        `الإجمالي: ${total} ج`,
+        `ملاحظات: ${note || 'لا يوجد'}`
+      ].join('\n');
+    }
+
+    whatsappBtn.addEventListener('click', () => {
+      const message = buildWhatsappMessage();
+      if (!message) return;
+      const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank');
+    });
+
+    clearCartBtn.addEventListener('click', () => {
+      Object.keys(cart).forEach(key => delete cart[key]);
+      renderMenu();
+      renderCart();
+    });
+
+    renderTabs();
+    renderMenu();
+    renderCart();
+  </script></body>
+  </html>
